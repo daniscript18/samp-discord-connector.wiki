@@ -44,8 +44,8 @@ Linux package contents:
 Push a version tag:
 
 ```powershell
-git tag v0.3.6
-git push origin v0.3.6
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 The release job waits for both build jobs, downloads both zips, then creates or updates the GitHub Release for the tag.

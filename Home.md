@@ -2,6 +2,14 @@
 
 Discord connector plugin for SA-MP and open.mp servers.
 
+## Credits
+
+Original project by maddinat0r:
+
+- https://github.com/maddinat0r/samp-discord-connector
+
+This continuation is maintained by daniscript18, with ongoing work on Windows/Linux builds, packaging, release automation, and project support.
+
 ## What this project provides
 
 - SA-MP plugin: `discord-connector.dll` on Windows and `discord-connector.so` on Linux.
@@ -26,7 +34,7 @@ Every successful build uploads workflow artifacts:
 - `discord-connector-<version>-win32.zip`
 - `discord-connector-<version>-linux-i386.zip`
 
-Tagged builds such as `v0.3.6` publish the same zips to the GitHub Release for that tag.
+Tagged builds such as `v1.0.0` publish the same zips to the GitHub Release for that tag.
 
 ## Package contents
 
