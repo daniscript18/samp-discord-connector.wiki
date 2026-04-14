@@ -71,6 +71,7 @@ Bot:
 - `DCC_SetBotActivity`
 - `DCC_SetBotNickname`
 - `DCC_SendUserMessage`
+- `DCC_SendUserEmbedMessage`
 
 Embeds:
 
