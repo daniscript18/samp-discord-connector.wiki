@@ -2,65 +2,64 @@
 
 Discord connector plugin for SA-MP and open.mp servers.
 
-## Downloads
+## What this project provides
 
-Automated Windows x86 builds are produced by GitHub Actions.
+- SA-MP plugin: `discord-connector.dll` on Windows and `discord-connector.so` on Linux.
+- open.mp component support through the SDK in `libs/omp-sdk`.
+- Logging helper library: `log-core2.dll` on Windows and `log-core2.so` on Linux.
+- Pawn include: `pawno/include/discord-connector.inc`.
+- GitHub Actions packages for Windows x86 and Linux i386.
 
-- Every run uploads a workflow artifact named `discord-connector-<version>-win32`.
-- When a tag like `v0.3.6` is pushed, the workflow creates or updates the matching GitHub Release and attaches `discord-connector-<version>-win32.zip`.
+## Wiki pages
 
-The zip contains:
+- [[Build and Releases|Build-and-Releases]]
+- [[Installation]]
+- [[Configuration]]
+- [[Pawn API Overview|Pawn-API-Overview]]
+- [[Project Structure|Project-Structure]]
+- [[Troubleshooting]]
+
+## Quick download path
+
+Every successful build uploads workflow artifacts:
+
+- `discord-connector-<version>-win32.zip`
+- `discord-connector-<version>-linux-i386.zip`
+
+Tagged builds such as `v0.3.6` publish the same zips to the GitHub Release for that tag.
+
+## Package contents
+
+Windows package:
 
 - `plugins/discord-connector.dll`
 - `log-core2.dll`
 - `pawno/include/discord-connector.inc`
 - `LICENSE`
 
-## Windows build
+Linux package:
 
-Use a 32-bit toolchain. The plugin is built as x86.
+- `plugins/discord-connector.so`
+- `log-core2.so`
+- `pawno/include/discord-connector.inc`
+- `LICENSE`
 
-Requirements:
+## Runtime configuration
 
-- Git
-- Visual Studio Build Tools with the C++ x86/x64 toolset
-- Python
-- Conan 1.x
-- CMake 3.x
+The connector needs a Discord bot token before it can start.
 
-Install Conan 1.x and CMake 3.x if needed:
+SA-MP can use:
 
-```powershell
-python -m pip install --user "conan<2" "cmake<4"
-```
+- `DCC_BOT_TOKEN`
+- `DCC_BOT_INTENTS`
+- `discord_bot_token` in `server.cfg`
+- `discord_bot_intents` in `server.cfg`
 
-If the installed scripts are not on PATH:
+open.mp can use:
 
-```powershell
-$scripts = "$env:APPDATA\Python\Python312\Scripts"
-$env:PATH = "$scripts;$env:PATH"
-```
+- `DCC_BOT_TOKEN`
+- `DCC_BOT_INTENTS`
+- `discord.bot_token` in the open.mp config
+- `discord.intents` in the open.mp config
 
-Configure and build:
-
-```powershell
-cmake -S . -B build -G "Visual Studio 15 2017" -A Win32 -DCMAKE_CONFIGURATION_TYPES=Release -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-```
-
-Outputs:
-
-- `build/artifact/plugins/discord-connector.dll`
-- `build/artifact/log-core2.dll`
-- `build/artifact/pawno/include/discord-connector.inc`
-
-## Creating a release
-
-Create and push a version tag:
-
-```powershell
-git tag v0.3.6
-git push origin v0.3.6
-```
-
-GitHub Actions will build the Windows package, create the release for that tag if it does not exist, and upload the zip.
+`SAMP_DISCORD_BOT_TOKEN` is still read as a deprecated fallback.
